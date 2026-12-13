@@ -28,6 +28,7 @@
   <div class="box">
     <h1>The Mornavar</h1>
     <p>This beta is private. Enter the key you were given to play. Without it the game cannot be opened.</p>
+    <p style="color:#9a9280;font-size:12px;margin-top:-4px">Version <span id="ver"></span></p>
     <label for="key">Key</label>
     <input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="your 28-character key">
     <div class="row"><span class="show" id="show">show key</span></div>
@@ -39,9 +40,12 @@
 <script>
 "use strict";
 (() => {
-  const BLOB = "m.dat", ITER = 310000;
+  // (VERSION and TAG are written in for each release by out/_lock.mjs: the TAG, from the blob's own bytes, makes its address
+  // new whenever the game changes, so a browser never opens an old copy it kept)
+  const BLOB = "m.dat", VERSION = "1.0.7", TAG = "9c7a6db69531", ITER = 310000;
   const $ = (id) => document.getElementById(id);
   const key = $("key"), msg = $("msg"), go = $("go");
+  $("ver").textContent = VERSION;
   $("show").onclick = () => { key.type = key.type === "password" ? "text" : "password"; $("show").textContent = key.type === "password" ? "show key" : "hide key"; };
   const say = (t, cls) => { msg.textContent = t; msg.className = "msg" + (cls ? " " + cls : ""); };
 
@@ -51,7 +55,7 @@
     if (!pass) { say("Enter your key.", "err"); return; }
     go.disabled = true; say("Opening…");
     let blob;
-    try { const r = await fetch(BLOB, { cache: "force-cache" }); if (!r.ok) throw 0; blob = new Uint8Array(await r.arrayBuffer()); }
+    try { const r = await fetch(BLOB + "?v=" + TAG, { cache: "no-cache" }); if (!r.ok) throw 0; blob = new Uint8Array(await r.arrayBuffer()); }
     catch { say("Could not load the game. Check your connection and try again.", "err"); go.disabled = false; return; }
     try {
       const salt = blob.slice(0, 16), iv = blob.slice(16, 28), data = blob.slice(28);
