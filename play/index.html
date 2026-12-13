@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mornavar — Beta</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f0d16; color: #e8e2d4; font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+  .wrap { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  .box { width: 100%; max-width: 440px; background: #17141f; border: 2px solid #8a6d45; box-shadow: 0 0 0 2px #2a2333; padding: 28px 26px; }
+  h1 { margin: 0 0 4px; font-size: 22px; color: #e0b24a; letter-spacing: 1px; }
+  p { margin: 10px 0; line-height: 1.5; color: #c9c1b0; font-size: 14px; }
+  label { display: block; margin: 18px 0 6px; font-size: 13px; color: #c9c1b0; }
+  input[type=password], input[type=text] { width: 100%; box-sizing: border-box; padding: 10px 12px; background: #0f0d16; border: 2px solid #4a4056; color: #e8e2d4; font: inherit; letter-spacing: 1px; }
+  input:focus { outline: none; border-color: #e0b24a; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: #9a9280; }
+  button { margin-top: 18px; width: 100%; padding: 12px; background: #9fd86a; border: 2px solid #6fae3c; color: #16220e; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  button:disabled { background: #4a4056; border-color: #4a4056; color: #9a9280; cursor: default; }
+  .msg { margin-top: 14px; min-height: 18px; font-size: 13px; }
+  .err { color: #e07a6a; }
+  .ok { color: #9fd86a; }
+  .show { color: #9a9280; cursor: pointer; user-select: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box">
+    <h1>The Mornavar</h1>
+    <p>This beta is private. Enter the key you were given to play. Without it the game cannot be opened.</p>
+    <label for="key">Key</label>
+    <input id="key" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="your 28-character key">
+    <div class="row"><span class="show" id="show">show key</span></div>
+    <div class="row"><input type="checkbox" id="keep"><label for="keep" style="margin:0">Remember on this device</label></div>
+    <button id="go">Unlock and play</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+<script>
+"use strict";
+(() => {
+  const BLOB = "m.dat", ITER = 310000;
+  const $ = (id) => document.getElementById(id);
+  const key = $("key"), msg = $("msg"), go = $("go");
+  $("show").onclick = () => { key.type = key.type === "password" ? "text" : "password"; $("show").textContent = key.type === "password" ? "show key" : "hide key"; };
+  const say = (t, cls) => { msg.textContent = t; msg.className = "msg" + (cls ? " " + cls : ""); };
+
+  // (a key is never stored to compare against: the password IS the key that decrypts the game, so there is nothing in
+  // this page to read or get round. Wrong key -> the decryption fails and there is no game.)
+  async function unlock(pass) {
+    if (!pass) { say("Enter your key.", "err"); return; }
+    go.disabled = true; say("Opening…");
+    let blob;
+    try { const r = await fetch(BLOB, { cache: "force-cache" }); if (!r.ok) throw 0; blob = new Uint8Array(await r.arrayBuffer()); }
+    catch { say("Could not load the game. Check your connection and try again.", "err"); go.disabled = false; return; }
+    try {
+      const salt = blob.slice(0, 16), iv = blob.slice(16, 28), data = blob.slice(28);
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+      const k = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: ITER, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, k, data);
+      const html = new TextDecoder().decode(plain);
+      if (document.getElementById("keep").checked) { try { localStorage.setItem("mornavar.key", pass); } catch (e) { /* private mode */ } }
+      else { try { sessionStorage.setItem("mornavar.key", pass); } catch (e) { /* ignore */ } }
+      say("Welcome.", "ok");
+      // (run the game in this same page, so its saved journeys stay on this site as they always were)
+      setTimeout(() => { document.open(); document.write(html); document.close(); }, 60);
+    } catch (e) {
+      say("That key is not right.", "err"); go.disabled = false;
+      try { localStorage.removeItem("mornavar.key"); sessionStorage.removeItem("mornavar.key"); } catch (e2) { /* ignore */ }
+    }
+  }
+
+  go.onclick = () => unlock(key.value.trim());
+  key.onkeydown = (e) => { if (e.key === "Enter") unlock(key.value.trim()); };
+
+  // (a key kept on this device or for this tab opens straight away)
+  let saved = ""; try { saved = localStorage.getItem("mornavar.key") || sessionStorage.getItem("mornavar.key") || ""; } catch (e) { /* ignore */ }
+  if (saved) { key.value = saved; if (localStorage.getItem && localStorage.getItem("mornavar.key")) $("keep").checked = true; unlock(saved); }
+  else key.focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog #2: The wild comes alive - The Mornavar</title>
+<meta name="description" content="The Mornavar devlog #2: a night of animals. Hares at dusk and in the snow, stags in the rut, wolves at play and at the den, foxes, gull colonies, and a new group of birds: eagles, hawks, falcons, owls and vultures, with flocks of geese and cranes passing over.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=106">
+</head>
+<body>
+<header class="top wrap">
+  <a href="../index.html" class="plain"><img class="logo" src="../assets/logo.png" alt="The Mornavar"></a>
+  <p class="tag">Devlog</p>
+<!--tabs-->
+<nav class="tabs" aria-label="Pages">
+  <a class="tab" href="../index.html">Home</a>
+  <a class="tab" href="../posts/2026-12-13.html">Latest devlog</a>
+  <a class="tab" href="../devlogs.html">All devlogs</a>
+  <a class="tab" href="../timeline.html">Timeline</a>
+  <a class="tab" href="../roadmap.html">Roadmap</a>
+</nav>
+<!--/tabs-->
+</header>
+
+<main class="wrap">
+<!--strip-->
+<nav class="logstrip" aria-label="Every devlog">
+  <button class="arrow" type="button" data-dir="-1" aria-label="Older devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg></button>
+  <div class="logtabs">
+    <a class="logtab" href="../posts/2026-12-11.html"><b>Devlog #1</b><span class="t">The Mornavar so far</span><span class="d">11 Dec 2026</span></a>
+    <a class="logtab on" href="../posts/2026-12-12.html" aria-current="page"><b>Devlog #2</b><span class="t">The wild comes alive</span><span class="d">12 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-13.html"><b>Devlog #3</b><span class="t">Play together</span><span class="d">13 Dec 2026</span></a>
+    <span class="logtab soon"><b>Devlog #4</b><span class="t">Coming</span><span class="d">Mon 14 Dec</span></span>
+  </div>
+  <button class="arrow" type="button" data-dir="1" aria-label="Newer devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></button>
+</nav>
+<script>
+(function () {
+  var s = document.currentScript.previousElementSibling, row = s.querySelector('.logtabs');
+  var b = s.querySelectorAll('.arrow');
+  function look() { s.classList.toggle('scrolls', row.scrollWidth > row.clientWidth + 1); b[0].disabled = row.scrollLeft <= 1; b[1].disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1; }
+  b.forEach(function (a) { a.addEventListener('click', function () { row.scrollBy({ left: a.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  row.addEventListener('scroll', look); window.addEventListener('resize', look);
+  var on = row.querySelector('.on') || row.lastElementChild;
+  if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  look();
+})();
+</script>
+<!--/strip-->
+  <article>
+    <div class="hero">
+      <img src="../img/2026-12-12/flocks.png" alt="A skein of greylag geese in a V and a slanting line of common cranes flying high over a meadow and a lake.">
+      <span class="caption">Geese and cranes passing high over a lake</span>
+    </div>
+
+    <section class="panel">
+      <h1>Devlog #2: The wild comes alive</h1>
+      <p><span class="date">12 December 2026</span> &middot; <span class="badge">version 0.242.0</span></p>
+      <p>From today the devlog comes <strong>every day</strong>. Last night was all about the animals. The hares, deer, wolves and foxes got the last things on their lists, the gulls got colonies, and a whole new group of birds arrived: <strong>eagles, hawks, falcons, owls and vultures</strong>, with flocks of geese and cranes passing high overhead.</p>
+      <p>As always, the animals look busy but stay light on the game. They do a few clear things, and only near you.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Birds of prey <span class="new">new</span></h2>
+      <p><strong>Twenty-one kinds</strong>, each the size of the real bird and each living where it really lives. Which ones you meet depends on the land you are in, how warm it is, and how much of it is open, wooded or water.</p>
+      <ul>
+        <li><strong>Eagles</strong>: golden, white-tailed, bald, wedge-tailed and the African fish eagle.</li>
+        <li><strong>Hawks</strong>: the common buzzard with its mewing call, the red-tailed hawk, the red and black kites, and the goshawk of the woods.</li>
+        <li><strong>Falcons</strong>: the peregrine, and the common and American kestrels.</li>
+        <li><strong>Owls</strong>, by night: tawny, barn, eagle-owl, great horned, and the snowy owl, which is out by day too.</li>
+        <li><strong>Vultures</strong>: griffon, turkey and white-backed.</li>
+      </ul>
+      <figure><img src="../img/2026-12-12/lineup.png" alt="Above: a golden eagle, white-tailed eagle, buzzard, red kite, peregrine and griffon vulture gliding. Below them, perched: a bald eagle, goshawk, kestrel, tawny owl, barn owl and turkey vulture."><figcaption>Gliding: golden eagle, white-tailed eagle, buzzard, red kite, peregrine, griffon. Perched below them: bald eagle, goshawk, kestrel, tawny owl, barn owl, turkey vulture</figcaption></figure>
+      <p>They wheel high on still wings and call. A falcon shoots across the sky. A buzzard or a kestrel sits a while on top of a tree. At night the owls go silently from tree to tree, and you hear one hooting somewhere off in the dark. Come too close to one that is sitting and it is gone.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-12/vultures.png" alt="Griffon vultures at a dead red deer: two squabbling with their wings up, one looking up, one feeding, one coming down, two more wheeling over."><figcaption>Vultures gather at a dead deer, squabbling over it</figcaption></figure>
+        <figure><img src="../img/2026-12-12/eagle_kill.png" alt="A golden eagle on the ground with its wings raised over a hare it has caught."><figcaption>A golden eagle mantling over the hare it caught</figcaption></figure>
+      </div>
+      <p><strong>They hunt.</strong> An eagle, buzzard or goshawk that spots a hare or a duck out in the open stoops on it, fast. A young one it usually gets, a grown one about one time in three. A kestrel hangs in the air on beating wings, then drops on a vole in the grass. Sea and fish eagles snatch fish from the water. Owls drop on voles from their perch. In vulture country, a carcass lying out draws vultures one after another. They wheel over it, come down heavily, and squabble over it.</p>
+      <figure><img src="../img/2026-12-12/fish_eagle.png" alt="A white-tailed eagle rising from a lake with a fish, and rings on the water where it went in."><figcaption>A white-tailed eagle rising with a fish, the rings still spreading where it went in</figcaption></figure>
+      <p><strong>Flocks overhead</strong> <span class="new">new</span>: in spring and autumn, skeins of geese and long lines of cranes pass high over, honking and bugling. They fly north in spring and south in autumn.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Deer: antlers and the rut</h2>
+      <p>A stag gives its antlers when you cut it up, and <strong>shed antlers</strong> lie in the woods to be found. In the rut, two stags square up and <strong>clash</strong>, pushing until one gives way and runs. And a baited bear trap can catch a deer by the leg.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-12/rut_fight.png" alt="Two red deer stags locked antler to antler."><figcaption>Stags in the rut</figcaption></figure>
+        <figure><img src="../img/2026-12-12/antl.png" alt="A shed antler lying in the grass by a birch."><figcaption>A shed antler in the woods</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Wolves: play, strangers, pups</h2>
+      <p>Grown wolves <strong>play</strong>, bowing and chasing each other round. A strange wolf that comes near a pack is seen off in a scuffle. Hunters come home and the <strong>pups run out to beg</strong> and are fed. Now and then a pack carries its pups one by one to a second den.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-12/wolf_bow.png" alt="Grey wolves playing, one bowing."><figcaption>Wolves at play</figcaption></figure>
+        <figure><img src="../img/2026-12-12/den_carry.png" alt="A wolf carrying a pup from one den to another."><figcaption>Moving a pup to a second den</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Foxes, ducks and hares</h2>
+      <ul>
+        <li>Wolves after a fox that goes to ground <strong>dig at the hole</strong> until it bolts. A vixen may be seen carrying a kit to another earth.</li>
+        <li>Ducks on the water <strong>swim up to stare</strong> at a fox on the bank, just out of its reach. A fox may take a duck sitting on her nest.</li>
+        <li>A young fox that finds land with no pair on it settles there. It marks the ground and digs itself a scrape.</li>
+        <li>A doe comes to her leverets <strong>at dusk</strong> to feed them. Young hares pass through on their way to new ground.</li>
+        <li>A hare killed in its <strong>white winter coat</strong> gives a white pelt, and that makes white fur clothing.</li>
+        <li>Hares and rabbits leave their own <strong>bounding tracks</strong>, plainest on snow. Wolves now hunt hares too.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="../img/2026-12-12/fox_dig.png" alt="Two wolves digging at a fox's hole."><figcaption>Wolves digging a fox out</figcaption></figure>
+        <figure><img src="../img/2026-12-12/duck_gawk.png" alt="Ducks on the water watching a red fox on the bank."><figcaption>Ducks come to stare at a fox</figcaption></figure>
+        <figure><img src="../img/2026-12-12/hsnow.png" alt="Hare tracks across fresh snow."><figcaption>Hare tracks in the snow</figcaption></figure>
+        <figure><img src="../img/2026-12-12/gull_mob.png" alt="Gulls diving at a swimmer near their colony."><figcaption>Gulls defending their colony</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Gull colonies</h2>
+      <p>In spring and summer some shores have a <strong>gull colony</strong>: nests of grass and weed with eggs in them, and gulls sitting on most of them. Come near and the whole colony is up and at you, diving at your head one after another until you leave.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Every lesson, one step at a time</h2>
+      <p>The other fourteen narrated lessons have been rebuilt the same way as the first four. Each step says one short thing to do, waits for you, and shows you where. They also teach the newest things: shaping and sealing a crock, quenching hot steel, setting a glass window, and putting a mug on your table.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Later the same night <span class="new">new</span></h2>
+      <p><strong>Shadows from fires and torches.</strong> At night a lit campfire or torch now throws shadows away from itself. Things close to the flame cast short dark shadows, and things further off cast longer, fainter ones. A torch throws its own. By day the sun's shadows are the only ones.</p>
+      <figure><img src="../img/2026-12-12/fire_shadows.png" alt="At night, chairs and a table round a campfire and a torch, each throwing a shadow away from the flames, longer the further it stands."><figcaption>Chairs throwing their shadows away from a campfire and a torch</figcaption></figure>
+      <p><strong>The Houses Editor</strong>, part one: it sits with the other editors. You lay a house out cell by cell, seen from above: floors, walls of planks, logs or stone, windows, doors and roofs, in any wood or stone of the world. The real furniture is set down and turned with R. You mark the entrance and the places that hold loot, then give it a name, a wealth (Rough, Plain, Fine or Noble), a size and tags. The game has two houses of its own to copy from. This is where the towns and places of interest will be built from.</p>
+      <figure><img src="../img/2026-12-12/houses_editor.png" alt="The Houses Editor: the plan of a log cottage with an oak floor, a bed, a table and chair, a chest, a barrel and a torch, and the tools beside it."><figcaption>A woodcutter's cottage in the Houses Editor</figcaption></figure>
+      <p>Also: <strong>Ctrl+Z, Ctrl+Y and Ctrl+S now work in every editor</strong> (the browser used to keep them). And the ring of choices that opens on a thing in the world no longer slips under the character's card.</p>
+    </section>
+
+    <section class="panel next">
+      <h2>Coming next</h2>
+      <p><strong>Try it</strong>: a house from the editor set down in a world beside you, to walk through. Then places of interest made from houses, with yards, fences and paths, and the first furniture sets for the <strong>tavern</strong>.</p>
+      <p class="dim">See you tomorrow.</p>
+    </section>
+  </article>
+<!--prevnext-->
+<nav class="prevnext" aria-label="Older and newer devlogs">
+  <a class="pn" href="2026-12-11.html"><b><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg> Older</b><span>Devlog #1: The Mornavar so far</span></a>
+  <a class="pn mid" href="../devlogs.html"><b>All devlogs</b><span>The whole list</span></a>
+  <a class="pn right" href="2026-12-13.html"><b>Newer <svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></b><span>Devlog #3: Play together</span></a>
+</nav>
+<!--/prevnext-->
+</main>
+
+<footer class="foot wrap">The Mornavar &middot; a survival game of a whole world &middot; devlog &middot; &copy; 2026 Adronyus. All rights reserved.</footer>
+</body>
+</html>

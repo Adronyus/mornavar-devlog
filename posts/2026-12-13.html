@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog #3: Play together - The Mornavar</title>
+<meta name="description" content="The Mornavar devlog #3: multiplayer, the tavern finished in all four wealths, walking through your own houses and places, fights between players, and the beta, version 1.0.0.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=106">
+</head>
+<body>
+<header class="top wrap">
+  <a href="../index.html" class="plain"><img class="logo" src="../assets/logo.png" alt="The Mornavar"></a>
+  <p class="tag">Devlog</p>
+<!--tabs-->
+<nav class="tabs" aria-label="Pages">
+  <a class="tab" href="../index.html">Home</a>
+  <a class="tab on" href="../posts/2026-12-13.html" aria-current="page">Latest devlog</a>
+  <a class="tab" href="../devlogs.html">All devlogs</a>
+  <a class="tab" href="../timeline.html">Timeline</a>
+  <a class="tab" href="../roadmap.html">Roadmap</a>
+</nav>
+<!--/tabs-->
+</header>
+
+<main class="wrap">
+<!--strip-->
+<nav class="logstrip" aria-label="Every devlog">
+  <button class="arrow" type="button" data-dir="-1" aria-label="Older devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg></button>
+  <div class="logtabs">
+    <a class="logtab" href="../posts/2026-12-11.html"><b>Devlog #1</b><span class="t">The Mornavar so far</span><span class="d">11 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-12.html"><b>Devlog #2</b><span class="t">The wild comes alive</span><span class="d">12 Dec 2026</span></a>
+    <a class="logtab on" href="../posts/2026-12-13.html" aria-current="page"><b>Devlog #3</b><span class="t">Play together</span><span class="d">13 Dec 2026</span></a>
+    <span class="logtab soon"><b>Devlog #4</b><span class="t">Coming</span><span class="d">Mon 14 Dec</span></span>
+  </div>
+  <button class="arrow" type="button" data-dir="1" aria-label="Newer devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></button>
+</nav>
+<script>
+(function () {
+  var s = document.currentScript.previousElementSibling, row = s.querySelector('.logtabs');
+  var b = s.querySelectorAll('.arrow');
+  function look() { s.classList.toggle('scrolls', row.scrollWidth > row.clientWidth + 1); b[0].disabled = row.scrollLeft <= 1; b[1].disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1; }
+  b.forEach(function (a) { a.addEventListener('click', function () { row.scrollBy({ left: a.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  row.addEventListener('scroll', look); window.addEventListener('resize', look);
+  var on = row.querySelector('.on') || row.lastElementChild;
+  if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  look();
+})();
+</script>
+<!--/strip-->
+  <article>
+    <div class="hero">
+      <img src="../img/2026-12-13/together.png" alt="Two players walking side by side through a savanna of acacia trees, the guest's name shown over his head.">
+      <span class="caption">Two players in one world</span>
+    </div>
+
+    <section class="panel">
+      <h1>Devlog #3: Play together</h1>
+      <p><span class="date">13 December 2026</span> &middot; <span class="badge">version 1.0.6</span></p>
+      <p>A big one. Since the last devlog the game has gone from 0.243 all the way to <strong>1.0.6</strong>. The tavern is finished in all four wealths, and the inns have their own buildings. You can walk through the houses and places you design. And you can now <strong>play a world together with friends</strong>, for free, with nothing to install and no port forwarding.</p>
+      <p><strong>The beta is in private testing.</strong> Version 1.0.7 runs in your browser, locked behind a key. Want to try it? Ask the author for a key. And there is a new trailer.</p>
+    </section>
+
+    <section class="panel">
+      <h2>The trailer <span class="new">new</span></h2>
+      <figure><video style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#000;box-sizing:border-box" controls preload="metadata" playsinline poster="../video/trailer-poster.jpg" src="../video/mornavar-beta-trailer.mp4"></video><figcaption>The Mornavar &middot; beta trailer, made from the game itself</figcaption></figure>
+      <p>Two minutes of the game as it is: new worlds being made, the lands, living off them, building a home, the turning year and the wild&rsquo;s teeth, and friends playing together. Every shot is real gameplay. The music and the narrator are new.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Playing together <span class="new">new</span></h2>
+      <p>Any world can be shared. Open the inventory, go to the new <strong>Server</strong> tab beside the Encyclopedia, and choose <strong>Host this world</strong>. You get a short invite code, like MORN-AB3CD, with a button to copy it.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-13/server_tab.png" alt="The Server tab: the invite code with a Copy button, two players in the list with their ping, the day and hour, and whether fights between players are on."><figcaption>The Server tab: your code, who is in, and their ping</figcaption></figure>
+        <figure><img src="../img/2026-12-13/join.png" alt="The Join a World window: playing as Branmund Dunholt, the invite code typed in, and the Join button."><figcaption>Join a World: pick a character, type the code</figcaption></figure>
+      </div>
+      <p>Your friends choose <strong>Join a World</strong> on the main menu, pick one of their characters and type the code. They walk in right beside you, up to eight of you at once. Everyone sees the others walk, run, sneak, sit and swing what they hold, with their names over their heads, the host's in gold. Whatever anyone builds, digs, fells, lights or puts in a chest appears for everyone.</p>
+      <figure><img src="../img/2026-12-13/build_together.png" alt="Two players building a wooden hut together around a baobab tree, one laying the floor and the other the walls."><figcaption>Building a hut together</figcaption></figure>
+      <ul>
+        <li><strong>Chat</strong>: press Enter, type, press Enter.</li>
+        <li><strong>Commands</strong>: the host is in charge and can make others ops. <code>/op</code>, <code>/gm 1</code> and <code>/gm 0</code> for Creative mode, <code>/day</code>, <code>/night</code>, <code>/pvp on</code> or <code>off</code>, <code>/tp</code> to a friend, <code>/kick</code>, <code>/list</code> and <code>/help</code>. Players who are not ops can't use Creative or the commands.</li>
+        <li><strong>Your things are kept.</strong> The host's world remembers what each friend carried and where they stood, by name. Come back another day and it is all there.</li>
+        <li><strong>Finding each other</strong>: friends show on your minimap, the host as a gold dot and the others pale blue. And <code>/tp name</code> takes you straight to someone, while <code>/tp name yourname</code> brings them to you.</li>
+        <li>The world exists while its host is playing. When the host stops, everyone goes back to their main menu.</li>
+      </ul>
+      <p>It costs nothing. The games connect straight to each other, found through a free public service. If that ever can't connect, there is a <strong>Codes by hand</strong> button on both sides: you and your friend paste two codes to each other instead.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Fights between players <span class="new">new</span></h2>
+      <p>While the host has fights on (they start on), a sword, an arrow or a sling stone hurts another player just as it hurts anything else. A shield or a parry still turns it. Animals in front of you take the blow first. Anyone in Creative mode can't be hurt and can't hurt others.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-13/duel.png" alt="Two players fighting with swords in a savanna, a damage number over one of them."><figcaption>A duel</figcaption></figure>
+        <figure><img src="../img/2026-12-13/fallen.png" alt="The window shown to a fallen player: killed by another player, nobody dies for good in a world played together, and a Rise again button."><figcaption>Nobody dies for good in a world played together</figcaption></figure>
+      </div>
+      <p>If the host died for good, the world would end for everyone. So in a shared world nobody dies for good. Whoever falls lies where they fell for the others to see, and everyone is told who fell and how. <strong>Rise again</strong> brings them back on their feet beside the host, with everything they carried. Played alone, a death is still a death.</p>
+    </section>
+
+    <section class="panel">
+      <h2>The tavern, finished in four wealths</h2>
+      <p>The tavern furniture is complete, in every wood and stone. There is the poor <strong>alehouse</strong>, the <strong>village tavern</strong>, the <strong>town inn</strong> and the <strong>grand inn</strong>:</p>
+      <ul>
+        <li><strong>The taproom</strong>: benches, stools, settles and chairs; plain, joined and carved tables, some with cloths and candles; counters, casks, racks of barrels, mugs, tankards and pewter.</li>
+        <li><strong>Light and warmth</strong>: hearths and great fireplaces, candles, lanterns, candle wheels, mirror candles and a brazier for the yard.</li>
+        <li><strong>The bedchambers</strong>: beds up to a four-poster, chests at the foot of the bed, wardrobes that really keep things, washstands, a looking-glass, a desk and a screen.</li>
+        <li><strong>The kitchen and the cellar</strong>, the <strong>yard</strong> with its privy, hitching post, trough and signs, and <strong>games and music</strong>: a music bench and instruments on the wall.</li>
+        <li><strong>What hangs on the walls</strong>: antlers, smoke-dark walls, hops and herbs in the poorer ones; hanging plates, a banner, a tapestry and a stag trophy in the richer.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="../img/2026-12-13/town_inn.png" alt="A town inn by day: joined tables, chairs with backs, a panelled counter and a shelf of pewter."><figcaption>A town inn</figcaption></figure>
+        <figure><img src="../img/2026-12-13/grand_inn.png" alt="A grand inn by day: a great stone fireplace, glass cupboards, a carved counter, cloth-covered tables with red cushioned chairs and a four-poster bed."><figcaption>A grand inn</figcaption></figure>
+      </div>
+      <figure><img src="../img/2026-12-13/author_tavern.png" alt="A tavern built in the game: a long counter with stools, a hearth and a kitchen fire behind, a bear rug, casks, tables and torches."><figcaption>A tavern the game's author built in the game</figcaption></figure>
+      <p>Everything can be built in Creative mode now; the recipes come later. Pieces join up properly: counters turn corners and benches line up. You can sit at the tables, and a little arrow shows which way a piece will face before you place it. Lamps, shelves, signs and everything else that hangs on a wall or from the ceiling, and rugs too, now <strong>share a cell</strong> with what stands there. A lantern can hang over a table and a rug can lie under a chair. Windows open with a click, and indoor shadows are much softer.</p>
+      <figure><img src="../img/2026-12-13/inn_night.png" alt="Inside the village tavern at night: the hearth and kitchen fire lit, the counter, a long table with benches, a player by a chair."><figcaption>Inside the village tavern at night</figcaption></figure>
+    </section>
+
+    <section class="panel">
+      <h2>The inns&rsquo; own buildings <span class="new">new</span></h2>
+      <p>Since this morning, five more versions (1.0.2 to 1.0.6) gave the town inn and the grand inn the buildings they need, so a rich inn no longer has to be built of logs:</p>
+      <ul>
+        <li><strong>Timber and brick</strong>: a dark timber frame with fired brick in its panels, some laid in herringbone; and <strong>windows of horn</strong>, amber and dim, that let light in but not the eye.</li>
+        <li><strong>Cut stone</strong>: big blocks squared and dressed smooth, a moulded course along the top, a plinth at the foot and long and short stones at the corners; with <strong>glass windows</strong> in a stone surround with a keystone, plain or leaded.</li>
+        <li><strong>Flagstones</strong> of any stone, slabs of all sizes; and <strong>tiled floors</strong>, square tiles laid on the point in two shades: a grey and white chequer of marble, or a red pavement.</li>
+        <li><strong>Braced doors</strong>, boards held by two ledges and a slanting brace, and <strong>studded doors</strong> covered in iron studs with long strap hinges and a ring.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="../img/2026-12-13/inn_doors.png" alt="A cut stone wall with a braced door on the left and an iron-studded door on the right."><figcaption>A braced door and a studded door</figcaption></figure>
+        <figure><img src="../img/2026-12-13/inn_floors.png" alt="A room with grey granite flagstones and a floor of red tiles laid on the point in a chequer."><figcaption>Flagstones, and red tiles</figcaption></figure>
+      </div>
+      <p>And two new houses on the Houses Editor&rsquo;s shelf, to look at, copy and try: the <strong>Town Inn</strong> (timber and brick, flagstones, horn windows) and the <strong>Grand Inn</strong> (cut stone, a marble chequer, leaded glass, a column holding up its slate roof), each furnished from the tavern&rsquo;s fine and noble pieces.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-13/town_inn_hall.png" alt="Inside the Town Inn: a panelled counter, shelves of wine and pewter, a stone fireplace, an iron-banded table between two backed benches, flagstones."><figcaption>The Town Inn</figcaption></figure>
+        <figure><img src="../img/2026-12-13/grand_inn_hall.png" alt="Inside the Grand Inn: a marble chequer floor, a carved table with a cloth and red cushioned chairs, a candle table, a stone column."><figcaption>The Grand Inn</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure><img src="../img/2026-12-13/town_inn_plan.png" alt="The Town Inn in the Houses Editor, seen as a plan: the common room and two guest rooms."><figcaption>The Town Inn&rsquo;s plan</figcaption></figure>
+        <figure><img src="../img/2026-12-13/grand_inn_plan.png" alt="The Grand Inn in the Houses Editor, seen as a plan: the great hall and two chambers with four-poster beds."><figcaption>The Grand Inn&rsquo;s plan</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Walk through what you design</h2>
+      <p><strong>Try it</strong>: any house from the Houses Editor can be set down in a world beside you, to walk through and see as it really is in the game. The new <strong>Places Editor</strong> is the same idea on a bigger grid: it uses your saved houses as stamps, with <strong>fences, gates, paths and yards</strong> around them. Two of the game's own taverns, an alehouse and a village tavern, are there to copy and change.</p>
+    </section>
+
+    <section class="panel">
+      <h2>The beta, version 1.0.6</h2>
+      <figure><img src="../img/2026-12-13/beta_menu.png" alt="The main menu with Join a World, the Arena greyed out, and Beta v1.0.6 in the corner."><figcaption>Beta &middot; v1.0.6</figcaption></figure>
+      <p>The whole game, in your browser, in a <strong>private beta</strong>: it is locked with a key, so only people the author gives a key to can play. Ask for one, and the <a href="../betaplay.html">beta page</a> tells you how to play and how to <strong>host a server</strong> for your friends. Version 1.0.0 was the first beta; 1.0.7 is the one being tested, with everything in this devlog, and the land now made in the background so that walking into new country stays smooth. The <strong>Arena is greyed out</strong> in the beta: it is old and will come back rebuilt. Before the beta there were two rounds of fixing and testing. That included playing at random for many minutes, alone and two players at once, on fresh worlds and on a big one built up over days, with no errors left. Lighting in rooms and caves is now cheaper to work out, and a world full of buildings can still be joined.</p>
+    </section>
+
+    <section class="panel next">
+      <h2>Coming next</h2>
+      <p>The <strong>market</strong>, in four wealths: from goods laid out on a blanket by a ford, through a village market of trestle stalls under cloth awnings, to a town square round a well and a covered market hall. After that, <strong>shops</strong>.</p>
+      <p class="dim">See you tomorrow.</p>
+    </section>
+  </article>
+<!--prevnext-->
+<nav class="prevnext" aria-label="Older and newer devlogs">
+  <a class="pn" href="2026-12-12.html"><b><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg> Older</b><span>Devlog #2: The wild comes alive</span></a>
+  <a class="pn mid" href="../devlogs.html"><b>All devlogs</b><span>The whole list</span></a>
+  <span class="pn right off"><b>Newer <svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></b><span>Devlog #4 comes Mon 14 Dec</span></span>
+</nav>
+<!--/prevnext-->
+</main>
+
+<footer class="foot wrap">The Mornavar &middot; a survival game of a whole world &middot; devlog &middot; &copy; 2026 Adronyus. All rights reserved.</footer>
+</body>
+</html>

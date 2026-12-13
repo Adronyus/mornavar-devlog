@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog #1: The Mornavar so far - The Mornavar</title>
+<meta name="description" content="The Mornavar devlog #1: everything in the game so far. A whole generated world, survival, animals, hunting and fishing, cooking and keeping food, building, the way to metal and glass, boats, skills and lessons.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=106">
+</head>
+<body>
+<header class="top wrap">
+  <a href="../index.html" class="plain"><img class="logo" src="../assets/logo.png" alt="The Mornavar"></a>
+  <p class="tag">Devlog</p>
+<!--tabs-->
+<nav class="tabs" aria-label="Pages">
+  <a class="tab" href="../index.html">Home</a>
+  <a class="tab" href="../posts/2026-12-13.html">Latest devlog</a>
+  <a class="tab" href="../devlogs.html">All devlogs</a>
+  <a class="tab" href="../timeline.html">Timeline</a>
+  <a class="tab" href="../roadmap.html">Roadmap</a>
+</nav>
+<!--/tabs-->
+</header>
+
+<main class="wrap">
+<!--strip-->
+<nav class="logstrip" aria-label="Every devlog">
+  <button class="arrow" type="button" data-dir="-1" aria-label="Older devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg></button>
+  <div class="logtabs">
+    <a class="logtab on" href="../posts/2026-12-11.html" aria-current="page"><b>Devlog #1</b><span class="t">The Mornavar so far</span><span class="d">11 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-12.html"><b>Devlog #2</b><span class="t">The wild comes alive</span><span class="d">12 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-13.html"><b>Devlog #3</b><span class="t">Play together</span><span class="d">13 Dec 2026</span></a>
+    <span class="logtab soon"><b>Devlog #4</b><span class="t">Coming</span><span class="d">Mon 14 Dec</span></span>
+  </div>
+  <button class="arrow" type="button" data-dir="1" aria-label="Newer devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></button>
+</nav>
+<script>
+(function () {
+  var s = document.currentScript.previousElementSibling, row = s.querySelector('.logtabs');
+  var b = s.querySelectorAll('.arrow');
+  function look() { s.classList.toggle('scrolls', row.scrollWidth > row.clientWidth + 1); b[0].disabled = row.scrollLeft <= 1; b[1].disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1; }
+  b.forEach(function (a) { a.addEventListener('click', function () { row.scrollBy({ left: a.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  row.addEventListener('scroll', look); window.addEventListener('resize', look);
+  var on = row.querySelector('.on') || row.lastElementChild;
+  if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  look();
+})();
+</script>
+<!--/strip-->
+  <article>
+    <div class="hero">
+      <img src="../img/2026-12-11/home_day_close.png" alt="A log cabin with glass windows by a lake. In the yard: a campfire with a cooking pot over it, a drying rack, tables with crocks, cups and buckets, a zeer pot and a barrel.">
+      <span class="caption">A homestead: glass windows, a stew on the fire, crocks on the tables</span>
+    </div>
+
+    <section class="panel">
+      <h1>Devlog #1: The Mornavar so far</h1>
+      <p><span class="date">11 December 2026</span> &middot; <span class="badge">version 0.227.0</span></p>
+      <p>Welcome to the first Mornavar devlog. From now on we post here every Tuesday, with what changed that week and what it looks like.</p>
+      <p>Since this is the first one, it is a tour of <strong>the whole game as it is today</strong>: everything you can do, find and make. Things added in the last few days are marked <span class="new">new</span>. Every picture is a fresh screenshot from the current version.</p>
+      <div class="icons">
+        <img src="../assets/i_glass.png" alt="">
+        <img src="../assets/i_meat.png" alt="">
+        <img src="../assets/i_crock.png" alt="">
+        <img src="../assets/i_cookpot.png" alt="">
+        <img src="../assets/i_hide.png" alt="">
+        <img src="../assets/i_cup.png" alt="">
+        <img src="../assets/i_bucket.png" alt="">
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>The game at a glance</h2>
+      <ul>
+        <li>A whole <strong>generated world</strong>: oceans, continents and islands, with <strong>163 biomes</strong> in 6 realms.</li>
+        <li><strong>145 kinds of wood</strong>, <strong>74 kinds of stone</strong> and <strong>106 ores</strong>, minerals and gems.</li>
+        <li><strong>456 wild food plants</strong>, <strong>86 real mushroom species</strong> and <strong>87 fish</strong>.</li>
+        <li><strong>50 animal species</strong>: bears, deer, wolves, foxes, hares, ducks and gulls, plus sharks at sea.</li>
+        <li>About <strong>4,500 different items</strong>. There are <strong>62 crafting recipes</strong>, <strong>44 building pieces</strong>, <strong>16 pottery formulas</strong> and <strong>76 anvil works</strong>.</li>
+        <li><strong>224 forged weapons</strong>: 56 kinds, each in copper, bronze, iron and steel.</li>
+        <li><strong>11 skills</strong>, <strong>18 narrated lessons</strong>, and an Encyclopedia of <strong>2,124 entries</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>A whole world, new every time</h2>
+      <p>Every journey begins with a new world. In the <strong>map creator</strong> you set its size, land and water, mountains, climate and biomes, or roll a random one from a seed. Then you choose where to begin on a <strong>globe</strong> you can spin and zoom. Near to, the globe turns into tiles: click one to read its country, its summer and winter, today's weather, and what wood and stone grow there.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-11/globe.png" alt="The world map: a globe with continents, and a panel describing the temperate forest under the pointer."><figcaption>Choosing where to begin</figcaption></figure>
+        <figure><img src="../img/2026-12-11/globe_near.png" alt="The globe zoomed in to tiles: coasts, rivers and forests."><figcaption>Near to, the globe is tiles</figcaption></figure>
+      </div>
+      <ul>
+        <li><strong>163 biomes</strong>: forests, steppe, desert, tundra, swamps and mountains, but also volcanic wastes with lava, salt flats, coral reefs, glowing forests, and the lands of elves, orcs, dwarves and demons.</li>
+        <li><strong>Six realms</strong>, as on Earth. A forest in one realm holds different plants and animals from the same forest in another.</li>
+        <li><strong>Mountains</strong> rise in ranges. Their rock can be mined into tunnels and caves. Rivers wind to lakes and seas.</li>
+        <li><strong>Day and night</strong>: the sun goes round the world, so it is morning in the east while it is still night in the west.</li>
+        <li><strong>Seasons</strong> of five days each, flipped south of the equator. In autumn the leaves turn, and in winter snow lies on everything.</li>
+        <li><strong>Weather</strong> moves across the globe, the same for everyone: rain, storms with lightning, snow, blizzards and fog. Rain chills you, and mud and deep snow slow you.</li>
+        <li><strong>Ruins</strong>: old huts, houses, towers and camps, some with a chest still in them.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="../img/2026-12-11/winter.png" alt="A snowy boreal forest in winter."><figcaption>Winter in the boreal forest</figcaption></figure>
+        <figure><img src="../img/2026-12-11/mountains.png" alt="Grey mountain rock, a scree slope, pines and mountain lakes."><figcaption>Mountains and their lakes</figcaption></figure>
+        <figure><img src="../img/2026-12-11/jungle.png" alt="Dense tropical rainforest by a river."><figcaption>Tropical rainforest</figcaption></figure>
+        <figure><img src="../img/2026-12-11/desert.png" alt="Rippled golden sand dunes running down to the sea."><figcaption>Sand desert by the sea</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Your character</h2>
+      <p>Characters are made in four pages: Person, Looks, Clothes and Weapons. Your choices include:</p>
+      <ul>
+        <li><strong>Five races</strong>: humans; orcs, who are stronger; elves, whose arrows hit harder; dwarves, who mine faster; and demons, who take less harm.</li>
+        <li>Body type, age, skin, hair and beard, eyes, eyewear, scars and underwear.</li>
+        <li>Six clothing slots (head, torso, legs, hands, feet, belt) worn in any mix, and 29 whole outfits.</li>
+        <li><strong>16 sets of armour</strong>, from leather to samurai, gladiator and steel plate. Each material stops a different share of a blow, and the heavier ones tire you.</li>
+        <li><strong>Two weapon sets</strong> to swap between with X, from <strong>61 base weapons</strong>.</li>
+      </ul>
+      <figure><img src="../img/2026-12-11/create.png" alt="Character creation: a bearded man in a linen shirt, with rows for name, race, gender, age, body, skin and underwear."><figcaption>Character creation</figcaption></figure>
+    </section>
+
+    <section class="panel">
+      <h2>Staying alive</h2>
+      <ul>
+        <li><strong>Health, breath, food and water.</strong> Water first: a body lasts only a day or two without it.</li>
+        <li><strong>Warmth.</strong> Your body keeps about 37 degrees, and cold air, wind, wet clothes and cold water take it away. Too cold, you are chilled, then shivering, then hypothermic. Too hot, with too little water, you get heatstroke. Furs keep in the most warmth, and a fire close by saves your life on a winter night.</li>
+        <li><strong>Sleep.</strong> Every waking hour owes half an hour of sleep. A bed pays it back best. Go days without, and you start seeing things.</li>
+        <li><strong>Wounds and bleeding.</strong> A bad wound bleeds until you bind it with a bandage. Bears smell blood from far off.</li>
+        <li><strong>Sickness and poison.</strong> Lake water can carry germs, so boil it. Some mushrooms make you sick and the death cap kills. Raw wormy meat gives you trichinellosis.</li>
+        <li><strong>Weight.</strong> Everything weighs what it should. Carry too much and you slow down, tire and hurt your back.</li>
+      </ul>
+      <figure><img src="../img/2026-12-11/home_night_close.png" alt="The homestead at night, lit only by the campfire."><figcaption>A fire is life on a cold night</figcaption></figure>
+    </section>
+
+    <section class="panel">
+      <h2>Animals that see, hear and smell you</h2>
+      <p>Every animal lives where its kind really lives, and senses you the way its kind does. Eyes look where the animal faces and catch movement. Ears hear running, wading and dry leaves. A nose catches your smell <strong>down the wind</strong>, so you have to come at an animal with the wind in your face. Animals leave <strong>tracks</strong> you can follow, which fade with time.</p>
+      <ul>
+        <li><strong>9 kinds of bear</strong>. Each keeps a space around it and warns you off, bluffs or charges. Mothers with cubs are the most dangerous. The polar bear hunts people.</li>
+        <li><strong>5 kinds of deer</strong>, in herds, with the rut in autumn.</li>
+        <li><strong>7 kinds of wolf</strong> in packs, which decide together what to do with you.</li>
+        <li><strong>7 foxes</strong>, <strong>7 hares and rabbits</strong> and <strong>10 ducks</strong>.</li>
+        <li><strong>5 gulls</strong>, which snatch any food you leave by the water.</li>
+        <li><strong>Sharks</strong> in the seas, and something much bigger in the deep ocean.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="../img/2026-12-11/bear.png" alt="A brown bear rearing up, with two cubs beside her."><figcaption>A mother bear rears up over her cubs</figcaption></figure>
+        <figure><img src="../img/2026-12-11/wolves.png" alt="A pack of wolves on the dry steppe."><figcaption>A pack on the steppe</figcaption></figure>
+      </div>
+      <figure class="small"><img src="../img/2026-12-11/tracks.png" alt="A bear and her cub walking away through the grass, leaving a trail of paw prints." style="width:600px"><figcaption>Tracks in the grass</figcaption></figure>
+    </section>
+
+    <section class="panel">
+      <h2>Gathering, tools and farming</h2>
+      <ul>
+        <li>You begin with a <strong>felling axe, pickaxe, building hammer, knife, hoe, saw and shovel</strong>. Everything wears out and can be mended.</li>
+        <li><strong>Felling</strong>: a tree falls the way it is pushed and crushes what it lands on, including you. Then chop it into logs, split logs on a chopping block, and saw planks on a sawbuck.</li>
+        <li><strong>Mining</strong>: break boulders, dig into the rock a cell at a time, and find ore in coloured veins. Each land has ores of its own.</li>
+        <li><strong>Digging</strong>: sand, and clay from clay beds by water. Each takes the colour of the country it comes from.</li>
+        <li><strong>Foraging</strong>: berries, fruit, nuts, wild vegetables and mushrooms, each ripening in its own season.</li>
+        <li><strong>Farming</strong>: plant the seeds you find with the hoe. The soil decides how fast a plant grows and how much it bears, from poor ground to black earth.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2><img class="icon" src="../assets/i_hide.png" alt="">Hunting and fishing</h2>
+      <ul>
+        <li><strong>Slingshot</strong> with stones, or lead shot <span class="new">new</span>, for small game.</li>
+        <li><strong>Bows</strong> that shoot <strong>arrows</strong> of wood, stone, bone or metal <span class="new">new</span>. Arrows are used up, and the ones that don't break can be picked up again.</li>
+        <li><strong>Bear traps</strong>, baited with meat or fish.</li>
+        <li><strong>Butchering</strong>: kneel and cut up a carcass for meat, hide, fat and bones. With the new <strong>Butchering skill</strong> <span class="new">new</span>, a beginner is slow and wastes meat and hides. An elk takes them twenty to thirty minutes of game time; with practice you are faster and keep more.</li>
+        <li><strong>Fishing</strong>: bait the hook for the fish you want, cast, strike at the bite, and fight the fish without snapping the line. Every catch has its kind, length and weight. Some fish are poisonous, and some have stinging spines.</li>
+      </ul>
+      <figure><img src="../img/2026-12-11/butchering.png" alt="The hunter kneeling over a hare, then the hare cut up: a cut of meat, the hide and two bones."><figcaption>Kneeling to cut up a hare</figcaption></figure>
+      <figure><img src="../img/2026-12-11/butchering_skill.png" alt="The Skills tab, Butchering at level 24, with what each level brings."><figcaption>The Butchering skill</figcaption></figure>
+    </section>
+
+    <section class="panel">
+      <h2><img class="icon" src="../assets/i_meat.png" alt="">Food, and keeping it</h2>
+      <p>Cook over a campfire: roast meat and fish, and boil water to make it safe. Meat comes in sorts, each with its own food value. Fatty bear meat feeds you most; stringy predator meat hardly feeds you at all.</p>
+      <p><strong>Food goes off</strong>, and every food shows how long it has before it rots <span class="new">new</span>. Where you keep it matters: outdoors it lasts half as long, in a wooden house as long as it should, and in a stone house or a cave three times as long.</p>
+      <p>Keeping food for a month takes effort, and keeping it for years takes the right food and the right method:</p>
+      <ul>
+        <li><strong>Crocks</strong> <span class="new">new</span>, sealed with water, clay or resin, keep food 1.75, 2.5 or 3 times as long.</li>
+        <li><strong>The zeer pot</strong> <span class="new">new</span>: a pot inside a pot, with wet sand between, keeps food longer while you water it.</li>
+        <li><strong>Salt</strong> <span class="new">new</span>: boil sea water dry to get it. Salted meat keeps twelve days, and sealed in brine it keeps for years.</li>
+        <li><strong>The drying rack</strong> <span class="new">new</span> dries meat, fish, fruit and mushrooms. Beside a fire it smokes them. Whole fish in a cold wind become stockfish, which keeps for months.</li>
+        <li><strong>Pemmican</strong> <span class="new">new</span>: dried meat, fat and berries, packed into cakes that keep for months.</li>
+        <li><strong>Resin</strong> <span class="new">new</span> from weeping conifers, or tapped with a bucket and a metal spout, seals crocks tightest of all.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="../img/2026-12-11/crock_brine.png" alt="A crock's window: salted meat in brine, sealed, keeps 25 times as long."><figcaption>Salted meat sealed in brine</figcaption></figure>
+        <figure><img src="../img/2026-12-11/zeer_pot.png" alt="The zeer pot's window: wet sand, food inside keeps one and a half times as long."><figcaption>The zeer pot, kept wet</figcaption></figure>
+      </div>
+      <h3><img class="icon" src="../assets/i_cookpot.png" alt="" style="width:30px;height:30px;vertical-align:middle"> The cooking pot <span class="new">new</span></h3>
+      <p>Hang a clay pot over the campfire, pour in water and add up to four kinds of food. An hour after it boils you have a stew, one bowl for every piece you put in. There are no fixed recipes: any mix makes its own dish, named after what is in it, like elk and blackberries or elk and wild carrots. A stew fills you, quenches your thirst, and can be ladled into crocks to keep.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-11/stew_pot.png" alt="The cooking pot's window: Elk and Wild carrot roots Stew, cooked, seven portions."><figcaption>Elk and wild carrot stew</figcaption></figure>
+        <figure><img src="../img/2026-12-11/stew_bag.png" alt="A bowl of stew in the inventory, with what went into it."><figcaption>Every stew says what went into it</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Crafting and building</h2>
+      <p>The inventory is a grid of slots with a bar of ten. Four places in the bag make small things by hand, and a <strong>crafting table</strong> has sixteen. The <strong>book of recipes</strong> shows how everything is laid out and what it takes, and can lay it for you.</p>
+      <figure><img src="../img/2026-12-11/recipe_book.png" alt="The book of recipes, open at the wooden crafting table, with the Make button."><figcaption>The book of recipes</figcaption></figure>
+      <p>With the <strong>hammer</strong>, build anything you have materials for:</p>
+      <ul>
+        <li>Floors, and walls of logs, planks or stone.</li>
+        <li>Doors, and <strong>windows of glass</strong> <span class="new">new</span> that open.</li>
+        <li>Roofs, held up by walls, pillars and beams.</li>
+        <li>Beds, tables, chairs, chests and barrels.</li>
+      </ul>
+      <p>Everything turns with R and comes down again with the hammer. A closed room keeps out wind, rain and animals. Daylight comes in only through doorways, open doors and windows <span class="new">new</span>.</p>
+      <p>Crocks, buckets, cups and pots can be set down anywhere with <strong>C</strong> <span class="new">new</span>, side by side on the ground or on a table.</p>
+      <figure class="small"><img src="../img/2026-12-11/yard.png" alt="Close up: two small tables with crocks, cups and a copper bucket, the pot over the campfire, a drying rack, a barrel and buckets." style="width:720px"><figcaption>A yard with everything set down where it belongs</figcaption></figure>
+    </section>
+
+    <section class="panel">
+      <h2>Hides, leather and clothing</h2>
+      <ul>
+        <li>Rub a raw hide with fat, and in two days it cures to <strong>fur</strong>.</li>
+        <li><strong>Leather</strong> takes a barrel and a week: limewater, scraping, then weak and strong tannin from bark.</li>
+        <li>Fur makes hats, boots and cloaks; nothing is warmer. Leather makes hoods, gloves, boots, trousers and jerkins, and works as light armour.</li>
+        <li>Grass baskets, a leather <strong>backpack</strong> with 32 places, and a leather <strong>waterskin</strong>.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2><img class="icon" src="../assets/i_glass.png" alt="">The way to metal and glass</h2>
+      <p>The longest road in the game, step by step:</p>
+      <ol>
+        <li><strong>Clay</strong>, shaped at the potter's wheel into bricks, crucibles, moulds, pots and cups.</li>
+        <li>Fired in a <strong>clay kiln</strong>, which also burns wood into charcoal.</li>
+        <li>A <strong>smelting furnace</strong> of fired bricks melts copper, tin and lead. Three copper and one tin make <strong>bronze</strong>.</li>
+        <li>Iron ore never melts: in a <strong>bloomery</strong> with bellows it gives up a bloom, which is hammered into a bar.</li>
+        <li>At the <strong>anvil</strong>: tools of copper, bronze and iron, and 56 kinds of weapon in copper, bronze, iron and steel. Also <strong>steel</strong> itself, iron plates and <strong>iron armour</strong>.</li>
+        <li>Iron is worked hot. It comes off the anvil hot, and is cooled in a <strong>slack tub</strong> or with the tongs. Work without tongs and you may burn your hands.</li>
+        <li><strong>Glass</strong> <span class="new">new</span>: sand, wood ash and burnt lime, melted in the furnace into panes for windows. The sand decides the colour: clear, green, amber or violet.</li>
+      </ol>
+      <div class="pair">
+        <figure><img src="../img/2026-12-11/potters_wheel.png" alt="The potter's wheel's list of wares, Bricks chosen, clay and sand in its places."><figcaption>The potter's wheel</figcaption></figure>
+        <figure><img src="../img/2026-12-11/furnace.png" alt="The smelting furnace's window: charcoal, crucible, copper ore and ingot moulds, ready to light."><figcaption>The smelting furnace</figcaption></figure>
+        <figure><img src="../img/2026-12-11/anvil_forge.png" alt="The anvil's list of knives, a copper dagger ready to forge."><figcaption>Forging a copper dagger</figcaption></figure>
+        <figure><img src="../img/2026-12-11/anvil_steel.png" alt="The anvil's Tools list: a bar of iron and charcoal making a bar of steel."><figcaption>Making steel</figcaption></figure>
+      </div>
+      <h3><img class="icon" src="../assets/i_bucket.png" alt="" style="width:30px;height:30px;vertical-align:middle"> Cups and buckets <span class="new">new</span></h3>
+      <p>The anvil's new <strong>Ware</strong> list makes cups and buckets.</p>
+      <ul>
+        <li><strong>Metal cups</strong> boil water fast: copper does it in about half the time wood takes.</li>
+        <li><strong>Glass cups</strong> are cast in the furnace, and <strong>clay cups</strong> are thrown at the wheel.</li>
+        <li><strong>Metal buckets</strong> hold more than a wooden bucket's 10 litres: 20 for copper and bronze, 30 for iron and steel.</li>
+      </ul>
+      <figure class="small"><img src="../img/2026-12-11/bucket_icons.png" alt="Buckets: wooden, copper, bronze, iron and steel, each empty and full." style="width:860px"><figcaption>Wood, copper, bronze, iron and steel</figcaption></figure>
+      <div class="pair">
+        <figure><img src="../img/2026-12-11/anvil_ware.png" alt="The anvil's Ware list: Cup and Bucket. A copper bucket ready to hammer from two copper ingots."><figcaption>The anvil's Ware list</figcaption></figure>
+        <figure><img src="../img/2026-12-11/cups_fire.png" alt="Cups of copper, wood and clay standing by a campfire, their water heating."><figcaption>Cups heating by the fire</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Boats</h2>
+      <p>Lay a keel at the water's edge and build her up plank by plank with the hammer. Then launch her, take the helm, set the sail, steer with the rudder, and drop the anchor when you go ashore. A chest aboard carries your goods.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Skills</h2>
+      <p>You get better at what you do. There are <strong>11 skills</strong> in three groups:</p>
+      <ul>
+        <li><strong>Body</strong>: Strength, Running and Swimming.</li>
+        <li><strong>Work</strong>: Lumberjack, Mining, Mowing and Harvesting.</li>
+        <li><strong>Hunt</strong>: Sneaking, Shooting, Fishing and Butchering <span class="new">new</span>.</li>
+      </ul>
+      <p>Each one grows only by doing.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Learning the game</h2>
+      <ul>
+        <li><strong>18 narrated lessons</strong>, from first steps to boats and sailing.</li>
+        <li><strong>The Encyclopedia</strong>, with 2,124 entries on every wood, stone, ore, plant, mushroom, fish, animal, biome and made thing in the game, and a search.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="../img/2026-12-11/lessons.png" alt="The Tutorials menu: a list of lessons, First Steps chosen, with what it teaches."><figcaption>The lessons</figcaption></figure>
+        <figure><img src="../img/2026-12-11/encyclopedia.png" alt="The Encyclopedia: pages on the left, a list of entries, and the American lotus described."><figcaption>The Encyclopedia</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>And more</h2>
+      <ul>
+        <li><strong>The Arena</strong>: a game inside the game. Fight round after round against gladiators, with weapons thrown down onto the sand.</li>
+        <li><strong>Creative mode</strong>: every item in the game on shelves, with control over time and weather, for building and trying things out.</li>
+        <li><strong>Editors</strong> for hair, clothes, bodies, weapons, attacks, textures, art and sounds.</li>
+        <li><strong>Sound</strong> that comes from where things are. Nearly 1,400 sound files cover footsteps, tools, animals, weather and fire.</li>
+        <li>Saves, full control settings, optional on-screen buttons for playing without a keyboard, and opt-in <strong>diagnostics</strong> <span class="new">new</span> that never leave your computer unless you choose to share a report.</li>
+      </ul>
+      <figure><img src="../img/2026-12-11/arena.png" alt="The arena: fighters on the sand, weapons lying where the crowd threw them, the stands full of spectators."><figcaption>The arena</figcaption></figure>
+    </section>
+
+    <section class="panel next">
+      <h2>Coming next</h2>
+      <p>We are rebuilding the rest of the narrated lessons a short step at a time, with an arrow pointing at what to do. The new lessons also teach the newest things: sealing a crock, quenching steel in the slack tub, building a glass window and setting a mug on your table.</p>
+      <p class="dim">See you next Tuesday.</p>
+    </section>
+  </article>
+<!--prevnext-->
+<nav class="prevnext" aria-label="Older and newer devlogs">
+  <span class="pn off"><b><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg> Older</b><span>This is the first devlog</span></span>
+  <a class="pn mid" href="../devlogs.html"><b>All devlogs</b><span>The whole list</span></a>
+  <a class="pn right" href="2026-12-12.html"><b>Newer <svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></b><span>Devlog #2: The wild comes alive</span></a>
+</nav>
+<!--/prevnext-->
+</main>
+
+<footer class="foot wrap">The Mornavar &middot; a survival game of a whole world &middot; devlog &middot; &copy; 2026 Adronyus. All rights reserved.</footer>
+</body>
+</html>

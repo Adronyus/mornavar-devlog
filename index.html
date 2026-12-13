@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mornavar - Devlog</title>
+<meta name="description" content="Daily updates from the making of The Mornavar, a pixel-art survival game of a whole world.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="assets/style.css?v=106">
+</head>
+<body>
+<header class="top wrap">
+  <img class="logo" src="assets/logo.png" alt="The Mornavar">
+  <p class="tag">Devlog &middot; a new update every day</p>
+<!--tabs-->
+<nav class="tabs" aria-label="Pages">
+  <a class="tab on" href="index.html" aria-current="page">Home</a>
+  <a class="tab" href="posts/2026-12-13.html">Latest devlog</a>
+  <a class="tab" href="devlogs.html">All devlogs</a>
+  <a class="tab" href="timeline.html">Timeline</a>
+  <a class="tab" href="roadmap.html">Roadmap</a>
+</nav>
+<!--/tabs-->
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <video style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#000;box-sizing:border-box" controls preload="metadata" playsinline poster="video/trailer-poster.jpg" src="video/mornavar-beta-trailer.mp4" aria-label="The Mornavar, beta trailer"></video>
+  </div>
+
+  <section class="panel">
+    <h1>About the game</h1>
+    <p>The Mornavar is a pixel-art survival game set in a whole world, made new for every journey: oceans, continents and islands, 163 biomes in six realms, each with its own plants, animals and weather.</p>
+    <p>You gather and hunt, keep warm and fed, and work your way from sticks and stones to clay, copper, iron, steel and glass. Animals see, hear and smell you. Food goes off unless you keep it well. Winter comes.</p>
+    <p class="dim">Here we post what changed each week, with pictures straight from the game.</p>
+  </section>
+
+  <section class="panel">
+    <h1>Updates</h1>
+<!--strip-->
+<nav class="logstrip" aria-label="Every devlog">
+  <button class="arrow" type="button" data-dir="-1" aria-label="Older devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg></button>
+  <div class="logtabs">
+    <a class="logtab" href="posts/2026-12-11.html"><b>Devlog #1</b><span class="t">The Mornavar so far</span><span class="d">11 Dec 2026</span></a>
+    <a class="logtab" href="posts/2026-12-12.html"><b>Devlog #2</b><span class="t">The wild comes alive</span><span class="d">12 Dec 2026</span></a>
+    <a class="logtab" href="posts/2026-12-13.html"><b>Devlog #3</b><span class="t">Play together</span><span class="d">13 Dec 2026</span></a>
+    <span class="logtab soon"><b>Devlog #4</b><span class="t">Coming</span><span class="d">Mon 14 Dec</span></span>
+  </div>
+  <button class="arrow" type="button" data-dir="1" aria-label="Newer devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></button>
+</nav>
+<script>
+(function () {
+  var s = document.currentScript.previousElementSibling, row = s.querySelector('.logtabs');
+  var b = s.querySelectorAll('.arrow');
+  function look() { s.classList.toggle('scrolls', row.scrollWidth > row.clientWidth + 1); b[0].disabled = row.scrollLeft <= 1; b[1].disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1; }
+  b.forEach(function (a) { a.addEventListener('click', function () { row.scrollBy({ left: a.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  row.addEventListener('scroll', look); window.addEventListener('resize', look);
+  var on = row.querySelector('.on') || row.lastElementChild;
+  if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  look();
+})();
+</script>
+<!--/strip-->
+<!--latest-->
+<div class="post-card">
+  <a href="posts/2026-12-13.html" class="pic"><img src="img/2026-12-13/together.png" alt="Two players walking side by side through a savanna, the guest&#x27;s name over his head."></a>
+  <div>
+    <h2><a href="posts/2026-12-13.html" class="plain">Devlog #3: Play together</a></h2>
+    <p><span class="date">13 December 2026</span> &middot; <span class="badge">version 1.0.6</span></p>
+    <p>The beta is out: play version 1.0.6 in your browser, and watch the new trailer. Multiplayer: host any world and invite friends with a code, chat, host commands, fights between players and rising again. The tavern finished in all four wealths, and the inns&#x27; own buildings: brick and cut stone, horn and glass windows, flagstones and tiles, braced and studded doors, a Town Inn and a Grand Inn.</p>
+    <p><a href="posts/2026-12-13.html">Read devlog #3</a></p>
+  </div>
+</div>
+<div class="post-card">
+  <a href="posts/2026-12-12.html" class="pic"><img src="img/2026-12-12/flocks.png" alt="A skein of geese in a V and a line of cranes flying high over a lake."></a>
+  <div>
+    <h2><a href="posts/2026-12-12.html" class="plain">Devlog #2: The wild comes alive</a></h2>
+    <p><span class="date">12 December 2026</span> &middot; <span class="badge">version 0.242.0</span></p>
+    <p>A night of animals: hares at dusk and in the snow, stags fighting in the rut, wolves at play and feeding their pups, foxes dug out, gull colonies, and a whole new group of birds: eagles, hawks, falcons, owls and vultures that hunt, with geese and cranes passing high overhead. Later the same night: shadows from fires and torches, and the first part of a Houses Editor.</p>
+    <p><a href="posts/2026-12-12.html">Read devlog #2</a></p>
+  </div>
+</div>
+<div class="post-card">
+  <a href="posts/2026-12-11.html" class="pic"><img src="img/2026-12-11/home_day_close.png" alt="A homestead with a log cabin, a cooking pot on the fire and crocks on the tables."></a>
+  <div>
+    <h2><a href="posts/2026-12-11.html" class="plain">Devlog #1: The Mornavar so far</a></h2>
+    <p><span class="date">11 December 2026</span> &middot; <span class="badge">version 0.227.0</span></p>
+    <p>A tour of the whole game as it is today: the generated world, survival, animals, hunting and fishing, food and how to keep it, building, the way to metal and glass, boats, skills and lessons. With the newest things marked.</p>
+    <p><a href="posts/2026-12-11.html">Read devlog #1</a></p>
+  </div>
+</div>
+<p class="more"><a class="button" href="devlogs.html">All devlogs (3) <svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></a></p>
+<!--/latest-->
+  </section>
+
+<!--timeline-->
+<section class="panel tl-teaser">
+  <h1>The evolution of The Mornavar</h1>
+  <p>Every step of how the game grew, from one arena of gladiators to a whole living world: 170 steps, day by day, each with its details.</p>
+  <p class="dim">Newest, 13 December 2026:</p>
+  <ul class="tl-latest"><li><span class="tl-v">1.0.6</span> The Town Inn and the Grand Inn</li><li><span class="tl-v">1.0.5</span> Braced and studded doors</li><li><span class="tl-v">1.0.4</span> Flagstones and tiles</li><li><span class="tl-v">1.0.3</span> Cut stone</li></ul>
+  <p class="more"><a class="button" href="timeline.html">Open the timeline <svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></a></p>
+</section>
+<!--/timeline-->
+</main>
+
+<footer class="foot wrap">The Mornavar &middot; a survival game of a whole world &middot; devlog &middot; &copy; 2026 Adronyus. All rights reserved.</footer>
+</body>
+</html>
