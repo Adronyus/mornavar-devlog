@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog #4: Markets, shops and towns - The Mornavar</title>
+<meta name="description" content="The Mornavar devlog #4: the market and the shops in four wealths, ten trades, every home and work set, hamlets, villages and walled towns in new worlds, and the first recipes for it all. Versions 1.0.7 to 1.0.26.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=106">
+</head>
+<body>
+<header class="top wrap">
+  <a href="../index.html" class="plain"><img class="logo" src="../assets/logo.png" alt="The Mornavar"></a>
+  <p class="tag">Devlog</p>
+<!--tabs-->
+<nav class="tabs" aria-label="Pages">
+  <a class="tab" href="../index.html">Home</a>
+  <a class="tab on" href="../posts/2026-12-14.html" aria-current="page">Latest devlog</a>
+  <a class="tab" href="../devlogs.html">All devlogs</a>
+  <a class="tab" href="../timeline.html">Timeline</a>
+  <a class="tab" href="../roadmap.html">Roadmap</a>
+</nav>
+<!--/tabs-->
+</header>
+
+<main class="wrap">
+<!--strip-->
+<nav class="logstrip" aria-label="Every devlog">
+  <button class="arrow" type="button" data-dir="-1" aria-label="Older devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg></button>
+  <div class="logtabs">
+    <a class="logtab" href="../posts/2026-12-11.html"><b>Devlog #1</b><span class="t">The Mornavar so far</span><span class="d">11 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-12.html"><b>Devlog #2</b><span class="t">The wild comes alive</span><span class="d">12 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-13.html"><b>Devlog #3</b><span class="t">Play together</span><span class="d">13 Dec 2026</span></a>
+    <a class="logtab on" href="../posts/2026-12-14.html" aria-current="page"><b>Devlog #4</b><span class="t">Markets, shops and towns</span><span class="d">14 Dec 2026</span></a>
+    <span class="logtab soon"><b>Devlog #5</b><span class="t">Coming</span><span class="d">Tue 15 Dec</span></span>
+  </div>
+  <button class="arrow" type="button" data-dir="1" aria-label="Newer devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></button>
+</nav>
+<script>
+(function () {
+  var s = document.currentScript.previousElementSibling, row = s.querySelector('.logtabs');
+  var b = s.querySelectorAll('.arrow');
+  function look() { s.classList.toggle('scrolls', row.scrollWidth > row.clientWidth + 1); b[0].disabled = row.scrollLeft <= 1; b[1].disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1; }
+  b.forEach(function (a) { a.addEventListener('click', function () { row.scrollBy({ left: a.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  row.addEventListener('scroll', look); window.addEventListener('resize', look);
+  var on = row.querySelector('.on') || row.lastElementChild;
+  if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  look();
+})();
+</script>
+<!--/strip-->
+  <article>
+    <div class="hero">
+      <img src="../img/2026-12-14/town_square.png" alt="A town market square of grey cobbles: striped stalls along the top, braziers burning round a well in the middle, a cart and benches, a traveller standing by a bench.">
+      <span class="caption">A town market square</span>
+    </div>
+    <section class="panel">
+      <h1>Devlog #4: Markets, shops and towns</h1>
+      <p><span class="date">14 December 2026</span> &middot; <span class="badge">version 1.0.26</span></p>
+      <p>Twenty releases since the last devlog, from 1.0.7 to <strong>1.0.26</strong>. The market and the shops are in, with ten trades. So are the homes, the workshops, the manor, the chapel and the garrison. New worlds now have farms, hamlets, villages and walled towns of their own, with forts, manors and priories. And the first recipes are in, so you can make what you find.</p>
+      <p><strong>The private beta stays on 1.0.7</strong> for now. It gets an update once a week, and everything here comes to it then.</p>
+    </section>
+    <section class="panel">
+      <h2>The market <span class="new">new</span></h2>
+      <p>In four wealths, as markets really were. The poorest is a blanket of goods by a ford, with fish on rushes and firewood beside it. A village market has trestle stalls under awnings of madder red, woad blue and weld yellow, with eggs in baskets, meat on hooks and a farm cart. A town square has striped stalls round a well, with braziers and banners. The richest is a covered market hall with booths, spices, glassware, furs and the great scales of the weigh house.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-14/village_market.png" alt="A village market on the green: stalls under red, blue and yellow awnings, a notice post where two paths cross, a cart and baskets of produce."><figcaption>A village market</figcaption></figure>
+        <figure><img src="../img/2026-12-14/market_hall_night.png" alt="A covered market hall at night: booths along both sides lit by lanterns on the pillars, the flagstones in shadow between them."><figcaption>The covered market hall, at night</figcaption></figure>
+      </div>
+      <p>Four new sample places to look at, copy and try: the Trading Spot, the Village Market, the Town Market Square and the Covered Market Hall.</p>
+    </section>
+    <section class="panel">
+      <h2>Shops, and ten trades <span class="new">new</span></h2>
+      <p>A shop is a house whose front room opens onto the street. Its <strong>shop front</strong> is two shutters across a wide opening: open it and the lower one comes down on its legs as the counter, while the upper one goes up as a little roof against the rain. There is one for every wealth, from wattle and daub to a painted front in timber and brick.</p>
+      <p>Then the trades, each with its goods on show and its workroom behind: the <strong>baker</strong>, the <strong>butcher</strong>, the <strong>fishmonger</strong>, the <strong>potter</strong>, the <strong>cobbler</strong>, the <strong>tailor</strong>, the <strong>herbalist</strong>, the <strong>chandler</strong>, the <strong>ironmonger</strong> and the <strong>armourer</strong>. Each one has a sample shop.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-14/goldsmith.png" alt="Inside the goldsmith&rsquo;s house: a chequered floor, the long counter, a display cupboard, a desk and a red rug."><figcaption>The Goldsmith&rsquo;s House</figcaption></figure>
+        <figure><img src="../img/2026-12-14/ironmonger_armourer.png" alt="The ironmonger&rsquo;s and the armourer&rsquo;s pieces: a knife board, shelves of ironware, kegs of nails, a golden key sign, a weapon rack, mail on a stand, shields and a helm sign."><figcaption>The ironmonger&rsquo;s and the armourer&rsquo;s pieces</figcaption></figure>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Homes <span class="new">new</span></h2>
+      <p>The cottage and the farmstead: a cottar&rsquo;s hut with the fire on the floor in the middle, and a farmhouse with a settle by the hearth, a long table, a cheese press and a spinning wheel. Then kitchens, plain and fine; bedrooms with box beds, truckle beds and cradles; a privy, washing on the line and a bath; stores of sacks, casks and strongboxes; and torches, lamps and a gilt candelabrum to light it all.</p>
+      <figure><img src="../img/2026-12-14/cottage_farm_pieces.png" alt="The cottage&rsquo;s and the farmstead&rsquo;s pieces: stools and benches, a trestle board, wall pegs, a wood pile, a settle, a long table, a cupboard, a meal ark, a cheese press, a spinning wheel and a hay rick."><figcaption>The cottage&rsquo;s and the farmstead&rsquo;s pieces</figcaption></figure>
+      <div class="pair">
+        <figure><img src="../img/2026-12-14/merchant_kitchen.png" alt="The kitchen of the merchant&rsquo;s house: a fireplace with a spit, a great oven of brick, a spice cupboard and a pastry table."><figcaption>A merchant&rsquo;s kitchen</figcaption></figure>
+        <figure><img src="../img/2026-12-14/lords_solar.png" alt="The lord&rsquo;s solar: a four-poster bed, a prayer desk, a jewel casket and a cradle by the great fireplace."><figcaption>The Lord&rsquo;s Solar</figcaption></figure>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Work, the manor, the chapel and the garrison <span class="new">new</span></h2>
+      <p>Every set in the plan now has its pieces. The smithy has its forge hearth, great bellows and quench trough. The workshops have a pole lathe, stacks of planks and staves, a tanner&rsquo;s hide frame, a dye vat, a mash tun, millstones and a charcoal clamp. The manor hall has its high table on a dais, the lord&rsquo;s chair and court cupboards. The chapel has an altar, benches, candles and a bell frame. The garrison has bunk beds, spear racks, an archery butt and the stocks. Ten more sample houses show them in use.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-14/manor_hall.png" alt="The manor hall: the high table on its dais, long tables with red cushioned benches, a great rug and court cupboards."><figcaption>The Manor Hall</figcaption></figure>
+        <figure><img src="../img/2026-12-14/smithy.png" alt="The village smithy: the forge hearth glowing, the bellows, the anvil and the workbench."><figcaption>The Village Smithy</figcaption></figure>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Places to find, villages and towns <span class="new">new</span></h2>
+      <p>A world made from now on has places of its own across its land. They appear only in new worlds, so journeys you have already started keep their land as it is.</p>
+      <ul>
+        <li><strong>Homesteads and workplaces</strong>: farms, a hunter&rsquo;s lodge, a charcoal burner&rsquo;s camp, a mine camp and more, each with a chest of what was left behind.</li>
+        <li><strong>Hamlets</strong>: a few cottages along a street, a well in the middle and a shrine by the way in.</li>
+        <li><strong>Villages</strong>: an inn, a chapel and a smithy, the mill and brewhouse, a market, and the trades in rows along their streets.</li>
+        <li><strong>Towns</strong>, the rarest: a stone wall with towers and two gates, a cobbled high street, the church, the inn, the guildhall facing the market square, and rows of houses and shops.</li>
+        <li><strong>A palisade fort</strong> on the heights, <strong>a walled manor</strong> with its hall and kitchen garden, and <strong>a priory</strong> round its cloister.</li>
+      </ul>
+      <div class="pair">
+        <figure><img src="../img/2026-12-14/village.png" alt="A village street of trodden earth between timber houses, a traveller walking down the lane."><figcaption>A village street</figcaption></figure>
+        <figure><img src="../img/2026-12-14/village_plan.png" alt="The plan of a village: an inn, a chapel and a smithy on the north street, the mill and the trades in the middle, a market to the south."><figcaption>A village, as it was laid out</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure><img src="../img/2026-12-14/town_gate.png" alt="A town&rsquo;s stone wall and its gatehouse rising out of the forest."><figcaption>A town gate in the forest</figcaption></figure>
+        <figure><img src="../img/2026-12-14/town_plan.png" alt="The plan of a walled town: four rows of houses, the high street down the middle, the church at its head and the market square."><figcaption>A walled town, as it was laid out</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure><img src="../img/2026-12-14/priory_cloister.png" alt="The cloister of a priory: a garth of grass with beds of herbs and a well, a walk of pillars round it."><figcaption>A priory&rsquo;s cloister</figcaption></figure>
+        <figure><img src="../img/2026-12-14/fort.png" alt="A palisade fort of pine logs among the trees, its gate and towers."><figcaption>A palisade fort</figcaption></figure>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Recipes: make what you find <span class="new">new</span></h2>
+      <p>The last step of the plan has begun. Until now, many of these things could only be had in Creative mode. Now the walls, windows, doors, floors and shop fronts can be built on a journey from what you carry. A timber frame takes planks and clay, timber and brick takes fired bricks and burnt lime, and cut stone takes stone and lime. Taking one down gives back its wood or its stone.</p>
+      <figure><img src="../img/2026-12-14/built_on_a_journey.png" alt="Buildings put up on a journey: a cut stone house, and a row of wall sections in wattle, timber frame, brick and stone."><figcaption>Built on a journey, not in Creative mode</figcaption></figure>
+      <p>And two new benches to make furniture at: the <strong>Joiner&rsquo;s Bench</strong> for pieces of wood and the <strong>Mason&rsquo;s Banker</strong> for pieces of stone. Lay planks or stone in its first place, and an extra in the second if the piece needs one: iron for a banded table or a strongbox, lead for a pewter shelf, glass, straw for a bed, tallow for candles, a bear&rsquo;s fur for the rug. Click, and the piece is yours to set down. The tavern&rsquo;s pieces come first. Things made of what the world does not have yet, like cloth, wool, horn and gold, say so.</p>
+      <figure><img src="../img/2026-12-14/joiners_bench.png" alt="The Joiner&rsquo;s Bench window: the tavern&rsquo;s tables listed with what each takes, planks and iron laid on the bench, and an iron-banded table ready to make."><figcaption>The Joiner&rsquo;s Bench</figcaption></figure>
+    </section>
+    <section class="panel">
+      <h2>Smoother, and your own settings</h2>
+      <p>The land is now made in the background as you walk, so new ground no longer makes the game stutter. Settings come a page at a time, with a slider for every kind of sound: actions, voices, animals, the surroundings, rain and wind, thunder, and the menus. There is a brightness slider for dark nights and caves, and you can choose how long messages stay on screen. Messages now rise over your head and stay long enough to read.</p>
+      <figure><img src="../img/2026-12-14/sound_settings.png" alt="The Sound settings: sliders for Everything, Actions, Voices, Animals, Surroundings, Rain and wind, Thunder and Menus."><figcaption>Sound, the way you like it</figcaption></figure>
+      <p>Playing together: friends now hear what each other do, from where it happens. A guest who arrives somewhere they can&rsquo;t walk out of is moved to open ground. And with no character yet, Join a World takes you to make one first, then straight into your friend&rsquo;s world.</p>
+    </section>
+    <section class="panel next">
+      <h2>Coming next</h2>
+      <p>The rest of the recipes: the pieces of the market, the shops, the homes, the workshops, the manor, the chapel and the garrison, made at the two benches. What a stall sells will be laid on the bench fresh: eggs, roots, fruit, fish and meat. After that, the roadmap goes on to people in the towns and inns.</p>
+      <p class="dim">See you tomorrow.</p>
+    </section>
+  </article>
+<!--prevnext-->
+<nav class="prevnext" aria-label="Older and newer devlogs">
+  <a class="pn" href="2026-12-13.html"><b><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg> Older</b><span>Devlog #3: Play together</span></a>
+  <a class="pn mid" href="../devlogs.html"><b>All devlogs</b><span>The whole list</span></a>
+  <span class="pn right off"><b>Newer <svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></b><span>Devlog #5 comes Tue 15 Dec</span></span>
+</nav>
+<!--/prevnext-->
+</main>
+
+<footer class="foot wrap">The Mornavar &middot; a survival game of a whole world &middot; devlog &middot; &copy; 2026 Adronyus. All rights reserved.</footer>
+</body>
+</html>
