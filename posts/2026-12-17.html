@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog #6: Back to the arena - The Mornavar</title>
+<meta name="description" content="The Mornavar devlog #6: the Arena opens again, with the journey's hotbar, its inventory and its fighting: wounds that bleed, and your skills. Version 1.0.33.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=106">
+</head>
+<body>
+<header class="top wrap">
+  <a href="../index.html" class="plain"><img class="logo" src="../assets/logo.png" alt="The Mornavar"></a>
+  <p class="tag">Devlog</p>
+<!--tabs-->
+<nav class="tabs" aria-label="Pages">
+  <a class="tab" href="../index.html">Home</a>
+  <a class="tab on" href="../posts/2026-12-17.html" aria-current="page">Latest devlog</a>
+  <a class="tab" href="../devlogs.html">All devlogs</a>
+  <a class="tab" href="../timeline.html">Timeline</a>
+  <a class="tab" href="../roadmap.html">Roadmap</a>
+</nav>
+<!--/tabs-->
+</header>
+
+<main class="wrap">
+<!--strip-->
+<nav class="logstrip" aria-label="Every devlog">
+  <button class="arrow" type="button" data-dir="-1" aria-label="Older devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg></button>
+  <div class="logtabs">
+    <a class="logtab" href="../posts/2026-12-11.html"><b>Devlog #1</b><span class="t">The Mornavar so far</span><span class="d">11 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-12.html"><b>Devlog #2</b><span class="t">The wild comes alive</span><span class="d">12 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-13.html"><b>Devlog #3</b><span class="t">Play together</span><span class="d">13 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-14.html"><b>Devlog #4</b><span class="t">Markets, shops and homes</span><span class="d">14 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-15.html"><b>Devlog #5</b><span class="t">Made at the bench, found in the bag</span><span class="d">15 Dec 2026</span></a>
+    <a class="logtab on" href="../posts/2026-12-17.html" aria-current="page"><b>Devlog #6</b><span class="t">Back to the arena</span><span class="d">17 Dec 2026</span></a>
+    <span class="logtab soon"><b>Devlog #7</b><span class="t">Coming</span><span class="d">soon</span></span>
+  </div>
+  <button class="arrow" type="button" data-dir="1" aria-label="Newer devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></button>
+</nav>
+<script>
+(function () {
+  var s = document.currentScript.previousElementSibling, row = s.querySelector('.logtabs');
+  var b = s.querySelectorAll('.arrow');
+  function look() { s.classList.toggle('scrolls', row.scrollWidth > row.clientWidth + 1); b[0].disabled = row.scrollLeft <= 1; b[1].disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1; }
+  b.forEach(function (a) { a.addEventListener('click', function () { row.scrollBy({ left: a.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  row.addEventListener('scroll', look); window.addEventListener('resize', look);
+  var on = row.querySelector('.on') || row.lastElementChild;
+  if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  look();
+})();
+</script>
+<!--/strip-->
+  <article>
+    <div class="hero">
+      <img src="../img/2026-12-17/arena_fight.png" alt="The arena in the middle of a round: a fighter with a steel sword, wounded gladiators around, blood on the sand, the names of the fallen at the right and a bar of ten weapons, a shield and potions along the bottom.">
+      <span class="caption">Round one</span>
+    </div>
+    <section class="panel">
+      <h1>Devlog #6: Back to the arena</h1>
+      <p><span class="date">17 December 2026</span> &middot; <span class="badge">version 1.0.33</span></p>
+      <p>The game is now at <strong>1.0.33</strong>. The Mornavar began as a game of gladiators, and the <strong>Arena</strong> has been greyed out on the main menu since version 1.0. Now it is open again, and it has caught up with the journey: the same hotbar, the same inventory, and the same kind of fighting.</p>
+      <p><strong>The private beta stays on 1.0.7</strong> for now. It gets an update once a week, and the arena comes to it then.</p>
+    </section>
+    <section class="panel">
+      <h2>A hotbar in the arena <span class="new">new</span></h2>
+      <p>Along the bottom is a bar of ten places, as on a journey. The first always holds whatever is in your hands. Every weapon, shield and potion you pick up goes onto the next free place by itself. Press <strong>1</strong> to <strong>0</strong>, or click a place, to take that weapon or shield in hand or to drink the potion. Point at one to see what it is.</p>
+      <div class="pair">
+        <figure><img src="../img/2026-12-17/bar_tip.png" alt="The bar along the bottom of the arena, the mouse on a round shield in the fourth place and the words &ldquo;Round Shield: take it in hand&rdquo; above it."><figcaption>Point at a place to see what it is</figcaption></figure>
+        <figure><img src="../img/2026-12-17/bar_wield.png" alt="A fighter with a spear in hand, the spear in the first place of the bar, and its name, Steel Spear, shown above the bar."><figcaption>Press 2: the spear in hand</figcaption></figure>
+      </div>
+      <p>The rest of the screen works as it does on a journey, too. On a big screen the panels are drawn finer, so they take less of the view. What the game tells you stays up as long as <em>Messages stay</em> in the settings says, and the numbers over hits follow <em>Numbers over hits</em>. And the word over things lying on the sand now shows <strong>E</strong>, the key that picks them up.</p>
+    </section>
+    <section class="panel">
+      <h2>The journey&rsquo;s inventory <span class="new">new</span></h2>
+      <p>Open your bag with <strong>I</strong> and you get the same window as on a journey. The bar sits along the top: drag something from the bag onto it, move things along it, or drag one back into the bag to take it off the bar. Under it are the kinds as tabs, and in the corner the search, <strong>Sort</strong> and <strong>Auto</strong>. With Auto ticked, whatever you pick up goes straight next to its own kind. Set 1 and Set 2 are still there for your two sets of weapons, swapped with X.</p>
+      <figure><img src="../img/2026-12-17/arena_bag.png" alt="The inventory open in the arena: the bar of ten along the top, the kind tabs, a sorted bag of weapons with a shield and three potions, Auto ticked, and a steel curved dagger described at the bottom."><figcaption>A sorted bag, with Auto on</figcaption></figure>
+    </section>
+    <section class="panel">
+      <h2>Wounds that bleed <span class="new">new</span></h2>
+      <p>A wound that leaves anyone at half health or less starts them bleeding, and every wound after that makes it worse. That goes for you, for the gladiators and for the beasts alike. Drops of blood fall on the sand behind them, if Blood is on in the settings.</p>
+      <p>Bleeding out takes a few minutes, and your panel tells you how long you have left. Whoever bleeds out counts as killed by the last one who wounded them: leave a gladiator bleeding, and they still go on your kills. There are no bandages in the arena: a healing potion closes the wound.</p>
+      <figure><img src="../img/2026-12-17/arena_bleeding.png" alt="A wounded fighter on the sand with drops of blood behind, the panel at the top left saying Bleeding: 2 min 0 s left, and the words &ldquo;You are bleeding: a potion closes the wound&rdquo;."><figcaption>Two minutes left: time for a potion</figcaption></figure>
+    </section>
+    <section class="panel">
+      <h2>Your skills count</h2>
+      <p>Strength already counted in the arena. Now Running, Sneaking and Shooting do too: a run lasts longer on the same breath, you creep faster, and a shot goes truer. The arena does not teach you anything, though: whatever happens there is undone when you leave.</p>
+    </section>
+    <section class="panel next">
+      <h2>Coming next</h2>
+      <p>What comes next will be in the next devlog. Villages and towns are on the way too, laid out by hand rather than made at random.</p>
+      <p class="dim">See you in the next one.</p>
+    </section>
+  </article>
+<!--prevnext-->
+<nav class="prevnext" aria-label="Older and newer devlogs">
+  <a class="pn" href="2026-12-15.html"><b><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg> Older</b><span>Devlog #5: Made at the bench, found in the bag</span></a>
+  <a class="pn mid" href="../devlogs.html"><b>All devlogs</b><span>The whole list</span></a>
+  <span class="pn right off"><b>Newer <svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></b><span>Devlog #7 comes soon</span></span>
+</nav>
+<!--/prevnext-->
+</main>
+
+<footer class="foot wrap">The Mornavar &middot; a survival game of a whole world &middot; devlog &middot; &copy; 2026 Adronyus. All rights reserved.</footer>
+</body>
+</html>
