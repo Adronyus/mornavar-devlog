@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog #7: Wolves that hold still - The Mornavar</title>
+<meta name="description" content="The Mornavar devlog #7: wolves and other animals no longer flicker when they come at you, find their way round things, or run away. Version 1.0.34.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=106">
+</head>
+<body>
+<header class="top wrap">
+  <a href="../index.html" class="plain"><img class="logo" src="../assets/logo.png" alt="The Mornavar"></a>
+  <p class="tag">Devlog</p>
+<!--tabs-->
+<nav class="tabs" aria-label="Pages">
+  <a class="tab" href="../index.html">Home</a>
+  <a class="tab on" href="../posts/2026-12-18.html" aria-current="page">Latest devlog</a>
+  <a class="tab" href="../devlogs.html">All devlogs</a>
+  <a class="tab" href="../timeline.html">Timeline</a>
+  <a class="tab" href="../roadmap.html">Roadmap</a>
+</nav>
+<!--/tabs-->
+</header>
+
+<main class="wrap">
+<!--strip-->
+<nav class="logstrip" aria-label="Every devlog">
+  <button class="arrow" type="button" data-dir="-1" aria-label="Older devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg></button>
+  <div class="logtabs">
+    <a class="logtab" href="../posts/2026-12-11.html"><b>Devlog #1</b><span class="t">The Mornavar so far</span><span class="d">11 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-12.html"><b>Devlog #2</b><span class="t">The wild comes alive</span><span class="d">12 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-13.html"><b>Devlog #3</b><span class="t">Play together</span><span class="d">13 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-14.html"><b>Devlog #4</b><span class="t">Markets, shops and homes</span><span class="d">14 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-15.html"><b>Devlog #5</b><span class="t">Made at the bench, found in the bag</span><span class="d">15 Dec 2026</span></a>
+    <a class="logtab" href="../posts/2026-12-17.html"><b>Devlog #6</b><span class="t">Back to the arena</span><span class="d">17 Dec 2026</span></a>
+    <a class="logtab on" href="../posts/2026-12-18.html" aria-current="page"><b>Devlog #7</b><span class="t">Wolves that hold still</span><span class="d">18 Dec 2026</span></a>
+    <span class="logtab soon"><b>Devlog #8</b><span class="t">Coming</span><span class="d">soon</span></span>
+  </div>
+  <button class="arrow" type="button" data-dir="1" aria-label="Newer devlogs"><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></button>
+</nav>
+<script>
+(function () {
+  var s = document.currentScript.previousElementSibling, row = s.querySelector('.logtabs');
+  var b = s.querySelectorAll('.arrow');
+  function look() { s.classList.toggle('scrolls', row.scrollWidth > row.clientWidth + 1); b[0].disabled = row.scrollLeft <= 1; b[1].disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1; }
+  b.forEach(function (a) { a.addEventListener('click', function () { row.scrollBy({ left: a.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' }); }); });
+  row.addEventListener('scroll', look); window.addEventListener('resize', look);
+  var on = row.querySelector('.on') || row.lastElementChild;
+  if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+  look();
+})();
+</script>
+<!--/strip-->
+  <article>
+    <div class="hero">
+      <img src="../img/2026-12-18/wolves_ring.png" alt="A pack of gray wolves closing round a wanderer on a sandy shore at midday: one wades in from the water to bite, two stand face-on in the shallows, and paw prints run along the sand.">
+      <span class="caption">Ringed on the shore</span>
+    </div>
+    <section class="panel">
+      <h1>Devlog #7: Wolves that hold still</h1>
+      <p><span class="date">18 December 2026</span> &middot; <span class="badge">version 1.0.34</span></p>
+      <p>The game is now at <strong>1.0.34</strong>, and this one is a fix. Wolves and other animals sometimes <strong>flickered</strong>: when they came at you, when they found their way round something, and when they ran away. It is gone now.</p>
+      <p>The private beta stays on 1.0.7 for now, and gets this with its weekly update.</p>
+    </section>
+    <section class="panel">
+      <h2>What was going wrong</h2>
+      <p>To find it, every frame of a hunt was played back one at a time. A wolf circling you took one step, stood still for a few frames, then took another step, over and over. Each time it changed from walking side-on to snarling at you face-on, about twelve times a second.</p>
+      <p>There were smaller ones too. An animal caught in a corner could step to one side, then straight back, again and again, turning left and right every frame. Animals stood still for a single frame when they went from eating, warning or attacking to moving. And a running animal turned into a walking one for a moment on every wet patch of ground.</p>
+      <figure>
+        <video style="display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#000;box-sizing:border-box" controls loop muted preload="metadata" playsinline poster="../img/2026-12-18/wolves_before_after.jpg" src="../img/2026-12-18/wolves_before_after.mp4"></video>
+        <figcaption>The same hunt, before and after</figcaption>
+      </figure>
+    </section>
+    <section class="panel">
+      <h2>What animals do now <span class="new">fixed</span></h2>
+      <p>A wolf circling you walks all the way to its spot and stands there for a moment, snarling, before it moves on. The same goes for wolves that keep their distance and watch you, and for wolves waiting near a bear.</p>
+      <p>An animal going round a tree, a rock or the water's edge never steps straight back the way it just came. If it is stuck, it stops and picks a new way.</p>
+      <p>Between steps, animals keep walking or running until they really stop, facing where they have been heading. A run stays a run over wet ground. And there is no frozen frame any more when a wolf springs back from a bite, a bear comes on again after a swipe, or a moose starts its charge. All of this goes for wolves, foxes, bears, deer and hares; ducks no longer get stuck going to and fro either.</p>
+      <figure><img src="../img/2026-12-18/frames_before.png" alt="Twelve frames in a row from before the fix: wolves near a wanderer on a night shore switch between walking side-on and standing face-on from one frame to the next."><figcaption>Before: twelve frames in a row, the wolves switching between walking and standing</figcaption></figure>
+      <figure><img src="../img/2026-12-18/frames_after.png" alt="Twelve frames in a row from after the fix: the same wolves keep the same pose from frame to frame, turning once to face the wanderer."><figcaption>After: the same twelve frames, each wolf keeping its pose</figcaption></figure>
+    </section>
+    <section class="panel next">
+      <h2>Coming next</h2>
+      <p>What comes next will be in the next devlog. Villages and towns are on the way too, laid out by hand rather than made at random.</p>
+      <p class="dim">See you in the next one.</p>
+    </section>
+  </article>
+<!--prevnext-->
+<nav class="prevnext" aria-label="Older and newer devlogs">
+  <a class="pn" href="2026-12-17.html"><b><svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v10h-1zM4 1h1v8h-1zM3 2h1v6h-1zM2 3h1v4h-1zM1 4h1v2h-1z" fill="currentColor"/></svg> Older</b><span>Devlog #6: Back to the arena</span></a>
+  <a class="pn mid" href="../devlogs.html"><b>All devlogs</b><span>The whole list</span></a>
+  <span class="pn right off"><b>Newer <svg class="px" width="12" height="20" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v10h-1zM1 1h1v8h-1zM2 2h1v6h-1zM3 3h1v4h-1zM4 4h1v2h-1z" fill="currentColor"/></svg></b><span>Devlog #8 comes soon</span></span>
+</nav>
+<!--/prevnext-->
+</main>
+
+<footer class="foot wrap">The Mornavar &middot; a survival game of a whole world &middot; devlog &middot; &copy; 2026 Adronyus. All rights reserved.</footer>
+</body>
+</html>
